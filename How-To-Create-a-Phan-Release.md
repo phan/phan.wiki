@@ -1,8 +1,8 @@
 We create releases for Phan whenever we want to get new bug fixes or features out to folks that choose to use stable releases.
 
-As of this writing, we're supporting one active version: 6.x.y on the `v6` branch for the analysis of PHP 8.1 – 8.5 syntax.
+As of this writing, we're supporting one active version: 6.x.y on the `v6` branch for the analysis of PHP 8.1 – 8.6 syntax.
 
-The most recent release is [6.0.8](https://github.com/phan/phan/releases/tag/6.0.8) (Oct 10 2026).
+The most recent release is [6.1.0](https://github.com/phan/phan/releases/tag/6.1.0) (Dec 17 2026).
 
 - The `v5` branch is maintained for bug fixes only
 - Support for versions predating 5.0.0 has been dropped
@@ -16,6 +16,7 @@ When creating a new release, make sure you do the following.
 - [ ] Update version number and date of [NEWS.md](https://github.com/phan/phan/blob/v6/NEWS.md) ([example](https://github.com/phan/phan/commit/100677e9a898b55ccf73cf40f2273479ed1dc8e0)).
 - [ ] Update version number under `CLI::PHAN_VERSION` in [\Phan\CLI](https://github.com/phan/phan/blob/v6/src/Phan/CLI.php#L87) ([example](https://github.com/phan/phan/commit/100677e9a898b55ccf73cf40f2273479ed1dc8e0#diff-c006dc0d81b8e98eb6a8596c2b5a099490ebd9370a9a5607b609ecde3e96a610)).
 - [ ] Build Phar by running `internal/make_phar` and getting the output under `build/phan.phar`. See https://github.com/phan/phan/issues/880
+  - `internal/make_phar` runs `composer install --no-dev` in your checkout, which removes the dev dependencies (PHPUnit). Run `composer install` afterwards to restore them.
 - [ ] Generate a phar signature with `gpg -u identity@domain --detach-sign --output build/phan.phar.asc build/phan.phar` (See [#1759](https://github.com/phan/phan/issues/1759)). If this is a new key, mention the id and signature there ([example](https://github.com/phan/phan/issues/1759#issuecomment-2251391648)).
 - [ ] [Create a new release](https://github.com/phan/phan/releases)
   - [ ] Set the Tag to be the new version number you are releasing.
@@ -27,7 +28,7 @@ After creating the new release, check [packagist.org/packages/phan/phan](https:/
 
 # Post-Release Tasks
 
-- [ ] Update `CLI::PHAN_VERSION` in `src/Phan/CLI.php` to `6.x.(y+1)-dev` ([example](https://github.com/phan/phan/commit/790e4f76301bc084c1024d3febd211c5ce01460c)).
+- [ ] Update `CLI::PHAN_VERSION` in `src/Phan/CLI.php` to `6.x.(y+1)-dev` ([example](https://github.com/phan/phan/commit/790e4f76301bc084c1024d3febd211c5ce01460c)), e.g. `6.1.1-dev` after 6.1.0. If the next release turns out to need a new minor version (e.g. because of a backwards incompatible change), rename the header and the version to `6.(x+1).0-dev` then.
 - [ ] Add a new `6.x.(y+1)-dev` header to `NEWS.md`.
 - [ ] Update the "most recent release" line at the top of this page.
 - [ ] Update the most recent Phan version in the wiki, if any pages reference a specific version number (optional for patch releases).
