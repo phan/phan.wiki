@@ -81,7 +81,7 @@ function demo(Point $p): void {
 }
 ```
 
-[▶](https://phan.github.io/demo/?c=DwfgDgFmBQBmCuA7AxgFwJYHtEAICGAJgQMwAU6iqOAJHgDQ4VXUBGDTNyOAvDgAwBKAFyNKOAN7Qc0nACcApqnizctHAGoaLDZwDc0AL7RoyADZ4AzhZwAFTB0kycYeC1PouCFBmw4A+n7I2BaosvBopC5uHqLMAB48-AISRlIyUe6eSGhYuBbIeKby5GLUsHhomLIMIbIUAOY05izypsI4tQ0SaU7SCkoqTXgtpjgAdDik1KgQ6BYAtAB8CQBUNOWVsgL6TkapXjm+BPIAtpikdhzUYO0AbvYE3U7U2PKJhCSkAIwMIAzE216QJwAHoQTgAMKmTAWZTFK4sdpMHo4eTICCYGivUgAclQAHdMDjAcDSWDbBA8IgACoATzA8gAsnMTnhUOiAIKyerwE7ySgAJXkhRRaIxWMQxRJpJl0nJNkpiBseFkeBO1MwmAAYvJ8cZngoQu8iGQfuMxmNpTLyVCYXCSsw2LFOIlBCJkc9EGr5I9eB8yMgRH98EGGCwRAAmQE26GwhQOzjsUp4JGUfUyaj5QpvXjXJZZoqkYM4uLE3RAmN2+NXDaoKrtTqIeqi9GYoJIVBTAvFKNW4HyxV0hnMiys9kQLk8vmUACSlHkKkKQpFKNYhGNnxLON+fbJ4IVVKHTJZbM53N5-NQy9MIhYmCQjxVU8v1hVb3RaIA1j7V5L8Yk-1sexKCLXd+33RU51uQp0AIAA5TBjhEGwAAkbBwApEEQTAqGQBQ2TePAMNjOEcFgKocAAAz-SiW3FABWHAAB9FnwE0iwYL4wN6clqQgN4wHQBkcEwBlVTrWQyPQUxTGsGYBPMZB5AxUxjlkFFoNkPwCF5MApkNVAGGoL0+QIIyWEIIy-22QwgA&php=86&phan=v6-dev&ast=1.1.4 "Try this example in Phan-in-Browser")
+[▶](https://phan.github.io/demo/?c=DwfgDgFmBQBmCuA7AxgFwJYHtEAICGAJgQMwAU6iqOAJHgDQ4VXUBGDTNyOAvDgAwBKAFyNKOAN7Qc0nACcApqnizctHAGoaLDZwDc0AL7RoyADZ4AzhZwAFTB0kycYeC1PouCFBmw4A+n7I2BaosvBopC5uHqLMAB48-AISRlIyUe6eSGhYuBbIeKby5GLUsHhomLIMIbIUAOY05izypsI4tQ0SaU7SCkoqTXgtpjgAdDik1KgQ6BYAtAB8CQBUNOWVsgL6TkapXjm+BPIAtpikdhzUYO0AbvYE3U7U2PKJhCSkAIwMIAzE216QJwAHoQTgAMKmTAWZTFK4sdpMHo4eTICCYGivUgAclQAHdMDjAcDSWDbBA8IgACoATzA8gAsnMTnhUOiAIKyerwE7ySgAJXkhRRaIxWMQxRJpJl0nJNkpiBseFkeBO1MwmAAYvJ8cZngoQu8iGQfuMxmNpTLyVCYXCSsw2LFOIlBCJkc9EGr5I9eB8yMgRH98EGGCwRAAmQE26GwhQOzjsUp4JGUfUyaj5QpvXjXJZZoqkYM4uLE3RAmN2+NXDaoKrtTqIeqi9GYoJIVBTAvFKNW4HyxV0hnMiys9kQLk8vmUACSlHkKkKQpFKNYhGNnxLON+fbJ4IVVKHTJZbM53N5-NQy9MIhYmCQjxVU8v1hVb3RaIA1j7V5L8Yk-1sexKCLXd+33RU51uQp0AIAA5TBjhEGwAAkbBwApEEQTAqGQBQ2TePAMNjOEcFgKocAAAz-SiW3FABWHAAB9FnwE0iwYL4wN6clqQgN4wHQBkcEwBlVTrWQyPQUxTGsGYBPMZB5AxUxjlkFFoNkPwCF5MApkNVAGGoL0+QIIyWEIIy-22QwgA&php=86&phan=6.1.0&ast=1.1.4 "Try this example in Phan-in-Browser")
 
 What Phan checks:
 - Calls of the closure, against the parameters of the placeholders. Named placeholders become parameters in the order they are written.
@@ -103,7 +103,7 @@ class Suffix {
 echo (Suffix::ADD_X)(1);            // PhanTypeMismatchArgument
 ```
 
-[▶](https://phan.github.io/demo/?c=DwfgDgFmBQBmCuA7AxgFwJYHtEAIBWm6iATABQDOqATkQOY4AkAhgDQ6U2L0MBGAlAC521OjgDe0HFJxUApqnhVczHADpGPANzQAvtGjIANk3LkcAZXixY6AB7jJ05Nko4AggBEPAfQAaOAF58QhJSEDYAclsIvk1pHAB6BJwAYUNMckVZChEuRiZBYU5aXX1ZZAhMHFJLazsBAU8fXz5SAEZY+K7pJJwABQgmRAAVAE8wWQBZdHIAWyZUCrcqWnhZ2URUIA&php=86&phan=v6-dev&ast=1.1.4 "Try this example in Phan-in-Browser")
+[▶](https://phan.github.io/demo/?c=DwfgDgFmBQBmCuA7AxgFwJYHtEAIBWm6iATABQDOqATkQOY4AkAhgDQ6U2L0MBGAlAC521OjgDe0HFJxUApqnhVczHADpGPANzQAvtGjIANk3LkcAZXixY6AB7jJ05Nko4AggBEPAfQAaOAF58QhJSEDYAclsIvk1pHAB6BJwAYUNMckVZChEuRiZBYU5aXX1ZZAhMHFJLazsBAU8fXz5SAEZY+K7pJJwABQgmRAAVAE8wWQBZdHIAWyZUCrcqWnhZ2URUIA&php=86&phan=6.1.0&ast=1.1.4 "Try this example in Phan-in-Browser")
 
 With a `minimum_target_php_version` older than 8.6, each partial application is reported as `PhanCompatiblePartialApplication`.
 
@@ -132,7 +132,7 @@ $s = new Settings(1);
 echo $s->mode, $s->limit, $s->id;
 ```
 
-[▶](https://phan.github.io/demo/?c=DwfgDgFmBQBmCWA7AhgGwAQGNXIM6-QGUBTAF1KQHMCBvadB9MAVwCNV5N0AnY5AEwD2iVAE90uUtyroAJAFtB-YugC86AOSTpmUhoDc9Ri3acefISPEgkpOR3nw76xM1SpDRhiY5dYzRF14YXQAfVDMYW1mXQAKHzNeAWExdFs5eH4ASnQ6Rny5Ugh4XABaAD5FZTVNVGJEeHq9fXyAelb0AAUIZEQAQUxMYnwAJQsAeStO7kEwYm5SUQBZNwowOoAVeHlhgC50IpVlWGRVtIaKNHgAL2J+NNIvAtkikoqHJ3QQEHUARgAGFoFBjtLo9fqDYa4MYCSZiaazeaLFaoNabbZ7A4QI7EE5nEroVzuAA0EkEWIJeFw8EoiFwTwAvtAngk-AEgiFwthhMRYjk8sDCsUypUlCp1BpImBRAZBaC+u5BAB3O77LmoHl89DyZDiXhIJzwK63B7oYRDRnQJnQWQEFzEJVEMgURDUWK-LKGYiYCDk20VKrEUn+8ofUjBkWZfRAA&php=86&phan=v6-dev&ast=1.1.4 "Try this example in Phan-in-Browser")
+[▶](https://phan.github.io/demo/?c=DwfgDgFmBQBmCWA7AhgGwAQGNXIM6-QGUBTAF1KQHMCBvadB9MAVwCNV5N0AnY5AEwD2iVAE90uUtyroAJAFtB-YugC86AOSTpmUhoDc9Ri3acefISPEgkpOR3nw76xM1SpDRhiY5dYzRF14YXQAfVDMYW1mXQAKHzNeAWExdFs5eH4ASnQ6Rny5Ugh4XABaAD5FZTVNVGJEeHq9fXyAelb0AAUIZEQAQUxMYnwAJQsAeStO7kEwYm5SUQBZNwowOoAVeHlhgC50IpVlWGRVtIaKNHgAL2J+NNIvAtkikoqHJ3QQEHUARgAGFoFBjtLo9fqDYa4MYCSZiaazeaLFaoNabbZ7A4QI7EE5nEroVzuAA0EkEWIJeFw8EoiFwTwAvtAngk-AEgiFwthhMRYjk8sDCsUypUlCp1BpImBRAZBaC+u5BAB3O77LmoHl89DyZDiXhIJzwK63B7oYRDRnQJnQWQEFzEJVEMgURDUWK-LKGYiYCDk20VKrEUn+8ofUjBkWZfRAA&php=86&phan=6.1.0&ast=1.1.4 "Try this example in Phan-in-Browser")
 
 `??=` on a property whose default is not `null` does not assign, and is not reported. The same applies to the properties of a `readonly class`.
 
@@ -175,7 +175,7 @@ enum Suit: string implements HasVersion {
 echo Child::LABEL, Child::VERSION, Child::EXTRA, Suit::VERSION, Suit::Hearts->value;
 ```
 
-[▶](https://phan.github.io/demo/?c=DwfgDgFmBQCWB2AXApgJwGYEMDGyAEAEpgM4BqaxsA9vHgN7R5N7Y3GJ6kCiASgMoBJAPIA5PAF48ARgDc0AL7Ro2ADYlieAEIl8DZnjCoqKbCgAmLNhwAyAQU1drEvAHIARjpdzFytcQ0AwhCwKhbIAB4o8GYa2sT4sAC2YCrIichIGkRkFNS0eswAxADaADpCAG5oqLBmyAC6jMxgAK5uKrDYlvDseHYOTpIu2MGhXswA9BN4QgDSAFx4VFWoNXWxOvPz-Y5K+iXlK2sNTUyt7Z3dvdz8wmKSAEwy+pPTc4vL1bXIWSTkqJQaFsboJRHsimVKl86o19OcOl1WD0OFwABoAFR4tmcAGZni9XngAAoQTDwAJURLpJBQ1bfITwEQ0WnHCnIsmIBRKDItRJ4PgtWCIRbsGrwADmeCSKTSGUQvxyALy9FOeAOLO+sOYSOuvFB9zweIJxrwUxms3BTHVR01quwOkIyEwqHlzhcBHGJpeZpJZIpVLlGrqDKZ8CDyDZ7A5XOgyBGVDwQRCZi2O2sABpE6MU-MQXdM0nQls0ZjbJmBULgXr8-zBcL5gQnS7iABaAB8FUwKhayBkQA&php=86&phan=v6-dev&ast=1.1.4 "Try this example in Phan-in-Browser")
+[▶](https://phan.github.io/demo/?c=DwfgDgFmBQCWB2AXApgJwGYEMDGyAEAEpgM4BqaxsA9vHgN7R5N7Y3GJ6kCiASgMoBJAPIA5PAF48ARgDc0AL7Ro2ADYlieAEIl8DZnjCoqKbCgAmLNhwAyAQU1drEvAHIARjpdzFytcQ0AwhCwKhbIAB4o8GYa2sT4sAC2YCrIichIGkRkFNS0eswAxADaADpCAG5oqLBmyAC6jMxgAK5uKrDYlvDseHYOTpIu2MGhXswA9BN4QgDSAFx4VFWoNXWxOvPz-Y5K+iXlK2sNTUyt7Z3dvdz8wmKSAEwy+pPTc4vL1bXIWSTkqJQaFsboJRHsimVKl86o19OcOl1WD0OFwABoAFR4tmcAGZni9XngAAoQTDwAJURLpJBQ1bfITwEQ0WnHCnIsmIBRKDItRJ4PgtWCIRbsGrwADmeCSKTSGUQvxyALy9FOeAOLO+sOYSOuvFB9zweIJxrwUxms3BTHVR01quwOkIyEwqHlzhcBHGJpeZpJZIpVLlGrqDKZ8CDyDZ7A5XOgyBGVDwQRCZi2O2sABpE6MU-MQXdM0nQls0ZjbJmBULgXr8-zBcL5gQnS7iABaAB8FUwKhayBkQA&php=86&phan=6.1.0&ast=1.1.4 "Try this example in Phan-in-Browser")
 
 - A private constant of a parent class is not overridden.
 - A constant of a trait is checked in each class that uses the trait (also through another trait), not in the trait itself. A class that declares the constant itself replaces the trait's constant.
@@ -204,7 +204,7 @@ COUNTER->count = 'many';            // PhanTypeMismatchPropertyReal
 COUNTER->total = 1;                 // PhanUndeclaredProperty
 ```
 
-[▶](https://phan.github.io/demo/?c=DwfgDgFmBQBmCWA7AhgGwAQGNXIM6-QGEB7AV0QBcBTAJ3QG9p1n0xSAjVeTdJC9ACSYyldAF50ABgDcTFgHoAVIvQABAG7I6XXBWC6aSAOYA+dIvlzmbTt3RaayAJ6CUAWyoEJAbQC6sgF9oaGFEXSIAeQBVADkAFQBRACVxdEQqAHciEWoaAAoASlloQmj45IBaE2FyfgkARllS2MSkqprKAGpOprLWqvdPP1SAcmQR3pbK6pzRt2REJwmWFdX5eXQABQgFuKcwKgBZeFx5ikwITZpiA5oKJySqNBK+6YpiCjRUxtXf3-WtjtEFFEAATKjYLRUUFXG60e5AA&php=86&phan=v6-dev&ast=1.1.4 "Try this example in Phan-in-Browser")
+[▶](https://phan.github.io/demo/?c=DwfgDgFmBQBmCWA7AhgGwAQGNXIM6-QGEB7AV0QBcBTAJ3QG9p1n0xSAjVeTdJC9ACSYyldAF50ABgDcTFgHoAVIvQABAG7I6XXBWC6aSAOYA+dIvlzmbTt3RaayAJ6CUAWyoEJAbQC6sgF9oaGFEXSIAeQBVADkAFQBRACVxdEQqAHciEWoaAAoASlloQmj45IBaE2FyfgkARllS2MSkqprKAGpOprLWqvdPP1SAcmQR3pbK6pzRt2REJwmWFdX5eXQABQgFuKcwKgBZeFx5ikwITZpiA5oKJySqNBK+6YpiCjRUxtXf3-WtjtEFFEAATKjYLRUUFXG60e5AA&php=86&phan=6.1.0&ast=1.1.4 "Try this example in Phan-in-Browser")
 
 Writing to a dimension of a constant (`unset(OBJ['key'])`) is still `PhanInvalidWriteToTemporaryExpression`. With a `minimum_target_php_version` older than 8.6, every write to a property of a constant is reported as `PhanInvalidWriteToTemporaryExpression`.
 
@@ -227,7 +227,7 @@ $search = new Search(['php']);
 echo strlen($search->terms);        // PhanTypeMismatchArgumentInternalReal: list<string> from the doc comment
 ```
 
-[▶](https://phan.github.io/demo/?c=DwfgDgFmBQBmCWA7AhgGwAQGNXIM6-QGUBTZAJ0wnQG9p170wBXAI1Xk3VicUwBd4Ae0ToA+qMzDcfMk34AKOg2UB6AFRr0AAQBu5dO2nBpZJAHMAfOj4Ri14mQC2BPoPS5SFKrEFl0alSVlemY2DnRyMmQAT3QAEj4HZ3QAXnQAbQBdABog4ND2TiQ+ePZHeBK0gEYABnR1TQAVW3RHZAAPeEcmR3REHpYHdEFYdDJBAHcCANzlAEoaAF9oZeg4j3JKVL7iCaJPSnl0gHJIMGPMuYBuaGJKNxNUYkR5dYOIAFoLRKdca+CGCoVOgAAoQZCIRrRMDEACy8FwbT4lAAgmQzD1nnwAJKIH4oVAAJVIqAAXAYEXxjDJzFZYONejY7AATQScSSORxYoA&php=86&phan=v6-dev&ast=1.1.4 "Try this example in Phan-in-Browser")
+[▶](https://phan.github.io/demo/?c=DwfgDgFmBQBmCWA7AhgGwAQGNXIM6-QGUBTZAJ0wnQG9p170wBXAI1Xk3VicUwBd4Ae0ToA+qMzDcfMk34AKOg2UB6AFRr0AAQBu5dO2nBpZJAHMAfOj4Ri14mQC2BPoPS5SFKrEFl0alSVlemY2DnRyMmQAT3QAEj4HZ3QAXnQAbQBdABog4ND2TiQ+ePZHeBK0gEYABnR1TQAVW3RHZAAPeEcmR3REHpYHdEFYdDJBAHcCANzlAEoaAF9oZeg4j3JKVL7iCaJPSnl0gHJIMGPMuYBuaGJKNxNUYkR5dYOIAFoLRKdca+CGCoVOgAAoQZCIRrRMDEACy8FwbT4lAAgmQzD1nnwAJKIH4oVAAJVIqAAXAYEXxjDJzFZYONejY7AATQScSSORxYoA&php=86&phan=6.1.0&ast=1.1.4 "Try this example in Phan-in-Browser")
 
 On older PHP versions, only a doc comment before the parameter is read.
 
@@ -250,7 +250,7 @@ function load(string $path): string {
 echo load('x');
 ```
 
-[▶](https://phan.github.io/demo/?c=DwfgDgFmBQBmCuA7AxgFwJYHtEAIA2mAhgCYAUAzqgE7qIDmOAJGIahAJQBcOlN9OAb2g4ROagE9Bw0TKoBTVPCq5Y6PHID6dBRuTZUcxKnKlmrDjhDcA5NYDc0kQF8cqxITx5JQmbIVLcWztfENCAejCcAAUIQkQAETkweWRWOWIAJX9lAElEADFaDy9HHCdocrlkCEx8IjJrAA9rdjsgA&php=86&phan=v6-dev&ast=1.1.4 "Try this example in Phan-in-Browser")
+[▶](https://phan.github.io/demo/?c=DwfgDgFmBQBmCuA7AxgFwJYHtEAIA2mAhgCYAUAzqgE7qIDmOAJGIahAJQBcOlN9OAb2g4ROagE9Bw0TKoBTVPCq5Y6PHID6dBRuTZUcxKnKlmrDjhDcA5NYDc0kQF8cqxITx5JQmbIVLcWztfENCAejCcAAUIQkQAETkweWRWOWIAJX9lAElEADFaDy9HHCdocrlkCEx8IjJrAA9rdjsgA&php=86&phan=6.1.0&ast=1.1.4 "Try this example in Phan-in-Browser")
 
 A `return` in a closure or arrow function declared in the `finally` block is not reported.
 
@@ -284,7 +284,7 @@ class Dump {
 }
 ```
 
-[▶](https://phan.github.io/demo/?c=DwfgDgFmBQB2CGBbApgZzPAxsgBAQTDAG5poBXVXAGQEsAjAHQAlkAbMZAJx3lR1eQAXIjlFjx4gPSScABQjxYAEWRhOyTPEHIAJgCU0XAG66AcklwAKTK1594rGrwCUpAGZlYmQTQD2sHBpUS2cALhw6X19WHABvCQSpGXlFFTUNLV0DSk4THXMUHEsPLx9-V3F1QTJOAMFOMmQSAF9SGzscAEVGzgBPOOhxTH9UQRxTPABZAFEAZVk8AGFpnABeHAByeEINkUTpOQVlVXVNbX1DXLMLIvbUPmHYUcVBV0GxMDI6R0wcEu8-AEBIIQuEjL4aDo4s1RAdTL4xjoThlzuEUIIIL4dHxEPB+hRcBjDDgEChUNBWtBkLAyIgcLNhhwBkNeLhSWgMNg9okeQcUsd0mcspc8gUrNTaThNJRXJS7nwlLSwMyPl8fn9PAD-DgAPo6pF0MgAcwAkrA3L5QTgQPBOJw8XFYckjmlTpl8mRWLZvsgVIbTebfAZqrUACq9DjvBJVGoBGlekjiVrNIA&php=86&phan=v6-dev&ast=1.1.4 "Try this example in Phan-in-Browser")
+[▶](https://phan.github.io/demo/?c=DwfgDgFmBQB2CGBbApgZzPAxsgBAQTDAG5poBXVXAGQEsAjAHQAlkAbMZAJx3lR1eQAXIjlFjx4gPSScABQjxYAEWRhOyTPEHIAJgCU0XAG66AcklwAKTK1594rGrwCUpAGZlYmQTQD2sHBpUS2cALhw6X19WHABvCQSpGXlFFTUNLV0DSk4THXMUHEsPLx9-V3F1QTJOAMFOMmQSAF9SGzscAEVGzgBPOOhxTH9UQRxTPABZAFEAZVk8AGFpnABeHAByeEINkUTpOQVlVXVNbX1DXLMLIvbUPmHYUcVBV0GxMDI6R0wcEu8-AEBIIQuEjL4aDo4s1RAdTL4xjoThlzuEUIIIL4dHxEPB+hRcBjDDgEChUNBWtBkLAyIgcLNhhwBkNeLhSWgMNg9okeQcUsd0mcspc8gUrNTaThNJRXJS7nwlLSwMyPl8fn9PAD-DgAPo6pF0MgAcwAkrA3L5QTgQPBOJw8XFYckjmlTpl8mRWLZvsgVIbTebfAZqrUACq9DjvBJVGoBGlekjiVrNIA&php=86&phan=6.1.0&ast=1.1.4 "Try this example in Phan-in-Browser")
 
 `__debugInfo()` with a return type that allows `null` (`?array` or `array|null`) is `PhanDeprecatedNullableDebugInfoReturnType`: return an empty array instead.
 
@@ -301,7 +301,7 @@ function report(float $f, stdClass $o, array $rows, string $class_name): void {
 }
 ```
 
-[▶](https://phan.github.io/demo/?c=DwfgDgFmBQBmCuA7AxgFwJYHtEAIBOApmJnqgBSwA2mAhqjgCSwA0OAzqgCYDClNbbRplY08eGgE9GeTAHc2rDnnSIA5o2R8BAfUQ0AtgQCUALhwA3TOk44A3tByOLo7Z3j6wZdG1eZ4AI0oCMiYjVk4-QIJzGkoyAHIARgA6AFZ4oyMAbidHAHo8nAAFCBpEABEiQmQ6Ak4AMSQ0LEQASURUAjw9SgcnAmQITHYwSm1MfwArAdRtUrYIEMxs3NW19YLi0oqqgdqGpoxsds7u2LN4NgIRsYnptG1rMiM+xzYScgYZeVYAZQB5ABKABVtAAZf7cACCYIAotpfsDAa0AHIAcRW6w2hRKZUqYGq+zR1H8sW42A4ZVQrxwAyGOAgqFQYG0-ng6EonG0AEd4F0JEtMVjhfkcdt8YTOgcUEdEFC8Kp3AQOmY7jMcKJFYYOjTROIJNpZLEANZLVjxGJ4VzuMAZHIi4WbXE7Al7KWNGUteVa5WoVVTdWapU63KW60eLw+GghTT8Hx6Qzm8lIVA0KIZIVOJ3i3Y1d2HL0K4N+9ioZRqHCydCoIbwegMWLUWTaJQqVTQAC+QA&php=86&phan=v6-dev&ast=1.1.4 "Try this example in Phan-in-Browser")
+[▶](https://phan.github.io/demo/?c=DwfgDgFmBQBmCuA7AxgFwJYHtEAIBOApmJnqgBSwA2mAhqjgCSwA0OAzqgCYDClNbbRplY08eGgE9GeTAHc2rDnnSIA5o2R8BAfUQ0AtgQCUALhwA3TOk44A3tByOLo7Z3j6wZdG1eZ4AI0oCMiYjVk4-QIJzGkoyAHIARgA6AFZ4oyMAbidHAHo8nAAFCBpEABEiQmQ6Ak4AMSQ0LEQASURUAjw9SgcnAmQITHYwSm1MfwArAdRtUrYIEMxs3NW19YLi0oqqgdqGpoxsds7u2LN4NgIRsYnptG1rMiM+xzYScgYZeVYAZQB5ABKABVtAAZf7cACCYIAotpfsDAa0AHIAcRW6w2hRKZUqYGq+zR1H8sW42A4ZVQrxwAyGOAgqFQYG0-ng6EonG0AEd4F0JEtMVjhfkcdt8YTOgcUEdEFC8Kp3AQOmY7jMcKJFYYOjTROIJNpZLEANZLVjxGJ4VzuMAZHIi4WbXE7Al7KWNGUteVa5WoVVTdWapU63KW60eLw+GghTT8Hx6Qzm8lIVA0KIZIVOJ3i3Y1d2HL0K4N+9ioZRqHCydCoIbwegMWLUWTaJQqVTQAC+QA&php=86&phan=6.1.0&ast=1.1.4 "Try this example in Phan-in-Browser")
 
 - Functions: `is_double()`, `is_integer()`, `is_long()`, `doubleval()`, `strcoll()`, `metaphone()`, `spl_object_hash()`, `spl_classes()`, the `mb_ereg*()` functions and others (`PhanDeprecatedFunctionInternal`).
 - Methods: `ArrayIterator::asort()`, `ArrayIterator::ksort()`, `SplFileObject::setCsvControl()`, `SplFileObject::getCsvControl()` and others, also when a subclass such as `RecursiveArrayIterator` or `SplTempFileObject` inherits them.
@@ -327,7 +327,7 @@ function bounds(int $value, string $s): void {
 }
 ```
 
-[▶](https://phan.github.io/demo/?c=DwfgDgFmBQBmCuA7AxgFwJYHtEAIBGmSAJgM4AU6iqOAJAG4CGANvAKYA0OJqATpQOa0SASgBcOOpnREcAb2g5FOVsgiYuvJq0RlkTBgFswZeszacADJwCMF4cIDcS5y5wB6NzgAKEBogAqAJ5grACy6CQGDKiqAII8-PAG2qgAklSsPIjM4nqGxsI4PKyo8FkkOH44lNQQmawKSipqOMiEVLr6RiYknADkDH39AF599k6uk+6ePn5BIeGR0XEJSSnpqJnZTOLcfIj8jYrN6nndpiysjlM3t9PevoheDDyG-piYAGKsAO4bW8wjjhYJhigxVDgyHtWIYAPr6biwzI8UHkQoMCo0ZGgwqyFweHBMCKoYAAZV4MIMAFEeCieAA+IHOE60bE8AC09OSJBIDH4rAcQIAvtAhUA&php=86&phan=v6-dev&ast=1.1.4 "Try this example in Phan-in-Browser")
+[▶](https://phan.github.io/demo/?c=DwfgDgFmBQBmCuA7AxgFwJYHtEAIBGmSAJgM4AU6iqOAJAG4CGANvAKYA0OJqATpQOa0SASgBcOOpnREcAb2g5FOVsgiYuvJq0RlkTBgFswZeszacADJwCMF4cIDcS5y5wB6NzgAKEBogAqAJ5grACy6CQGDKiqAII8-PAG2qgAklSsPIjM4nqGxsI4PKyo8FkkOH44lNQQmawKSipqOMiEVLr6RiYknADkDH39AF599k6uk+6ePn5BIeGR0XEJSSnpqJnZTOLcfIj8jYrN6nndpiysjlM3t9PevoheDDyG-piYAGKsAO4bW8wjjhYJhigxVDgyHtWIYAPr6biwzI8UHkQoMCo0ZGgwqyFweHBMCKoYAAZV4MIMAFEeCieAA+IHOE60bE8AC09OSJBIDH4rAcQIAvtAhUA&php=86&phan=6.1.0&ast=1.1.4 "Try this example in Phan-in-Browser")
 
 For internal functions, methods and classes that Phan has no signature for (such as `Time\Duration` and `SortDirection`, when Phan runs on PHP 8.6), Phan uses the types from Reflection.
 
