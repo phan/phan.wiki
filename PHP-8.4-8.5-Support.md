@@ -470,5 +470,6 @@ return [
 
 - [[Annotating-Your-Source-Code-V6]] - Full annotation guide with examples
 - [[Migrating-to-Phan-V6]] - Migration from older Phan versions
+- [[PHP-8.6-Support]] - PHP 8.6 features (Phan 6.1.0+)
 - [PHP 8.4 Announcement](https://www.php.net/releases/8.4/en.php)
 - [PHP 8.5 Announcement](https://www.php.net/releases/8.5/en.php)

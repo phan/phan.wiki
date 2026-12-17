@@ -47,6 +47,7 @@
 ### PHP Version Support
 
 - **[[PHP 8.4 and 8.5 Support|PHP-8.4-8.5-Support]]**
+- **[[PHP 8.6 Support|PHP-8.6-Support]]**
 - **[[Migrating to Phan V6|Migrating-to-Phan-V6]]**
 
 ### FAQ & Developers

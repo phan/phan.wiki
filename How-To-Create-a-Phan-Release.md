@@ -37,13 +37,15 @@ After creating the new release, check [packagist.org/packages/phan/phan](https:/
 
 When a release includes new features, update the relevant wiki pages so the documentation stays in sync. Common updates:
 
-- **New config options** — Run the config doc auto-generator and copy the result to the wiki checkout:
+- **New config options** — Run the config doc auto-generator, then merge its changes into the wiki page:
   ```bash
   ./vendor/bin/phpunit tests/Phan/Internal/WikiConfigTest.php
   # If the test fails, the internal copy is out of date:
   cp internal/Phan-Config-Settings.md.new internal/Phan-Config-Settings.md
-  cp internal/Phan-Config-Settings.md /path/to/phan.wiki/Phan-Config-Settings.md
+  # Compare the wiki page with it:
+  diff /path/to/phan.wiki/Phan-Config-Settings.md internal/Phan-Config-Settings.md
   ```
+  **Merge, don't copy.** The wiki page has text that the generated file does not have, and copying the generated file over the page deletes it: the "PHP version guards" section under `minimum_target_php_version`, a note under `enable_include_path_checks`, and a sentence about `directory_list` warnings under `exclude_file_regex`. Apply the changes from the generated file (the `>` lines of the diff) to the wiki page and keep those wiki-only parts. Text added to the comments in `src/Phan/Config.php` also goes into the configs that `phan --init` generates, so keep long explanations on the wiki.
   New settings also need a category entry in `tests/Phan/Internal/ConfigEntry.php` — without one they land in "misc" or are hidden. See [[Phan Config Settings|Phan-Config-Settings]].
 
 - **New CLI flags** — Update [[Using Phan From Command Line|Using-Phan-From-Command-Line]].
@@ -54,7 +56,7 @@ When a release includes new features, update the relevant wiki pages so the docu
 
 - **New issue types or analysis features** — Update [[Issue Types Reference|Issue-Types-Reference]] or the relevant annotation/type system page.
 
-- **New PHP version support** — Update [[PHP 8.4/8.5 Support|PHP-8.4-8.5-Support]] (or create a new page for the version).
+- **New PHP version support** — Update the page for that version, such as [[PHP 8.6 Support|PHP-8.6-Support]] or [[PHP 8.4/8.5 Support|PHP-8.4-8.5-Support]], or create a new page for the version and link it from [[Home]] and `_Sidebar.md`.
 
 ## Wiki Setup
 

@@ -130,6 +130,9 @@ Low-latency single-file analysis for editor integrations. Phan stays running in 
 **[[PHP 8.4 and 8.5 Support|PHP-8.4-8.5-Support]]**
 Phan's support for property hooks, `#[Deprecated]`, `#[NoDiscard]`, typed class constants, and the PHP 8.5 pipe operator.
 
+**[[PHP 8.6 Support|PHP-8.6-Support]]**
+Partial function application, readonly property defaults, `#[\Override]` on class constants, and the PHP 8.6 deprecations (Phan 6.1.0+).
+
 **[[Migrating to Phan V6|Migrating-to-Phan-V6]]**
 Breaking changes, removed config options, and CLI flag changes when upgrading from Phan v5 to v6.
 

@@ -284,7 +284,7 @@ For a complete list of changes in Phan v6, see the [NEWS.md](https://github.com/
 
 ## Upgrading from 6.0 to 6.1
 
-Phan 6.1 changes what some settings and annotations mean, so a project that was clean with 6.0 can get new issues or lose old ones. The full list is in the 6.1.0 section of [NEWS.md](https://github.com/phan/phan/blob/v6/NEWS.md).
+Phan 6.1 changes what some settings and annotations mean, so a project that was clean with 6.0 can get new issues or lose old ones. The full list is in the 6.1.0 section of [NEWS.md](https://github.com/phan/phan/blob/v6/NEWS.md). PHP 8.6 support is described in [[PHP 8.6 Support|PHP-8.6-Support]].
 
 ### `@internal` means internal to the package
 
