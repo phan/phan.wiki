@@ -405,6 +405,23 @@ NOTE: THIS IS EXPERIMENTAL, and the implementation may change.
 
 (Default: `false`)
 
+## enable_extended_internal_return_type_plugins
+
+Set this to true to enable the plugins that Phan uses to infer more accurate return types of `implode`, `json_decode`, and many other functions.
+
+Phan is slightly faster when these are disabled.
+
+(Default: `false`)
+
+## enable_include_path_checks
+
+Enable this to enable checks of require/include statements referring to valid paths.
+The settings [`include_paths`](#include_paths) and [`warn_about_relative_include_statement`](#warn_about_relative_include_statement) affect the checks.
+
+Since Phan 6.1.0, an include of a missing file is not reported when it is the first statement of an `if` whose condition is `file_exists()`, `is_file()` or `is_readable()` of the same path, where the path consists only of string literals, `__DIR__`, `__FILE__` and `.`: `if (file_exists($maintenance = __DIR__.'/../storage/framework/maintenance.php')) { require $maintenance; }` (Laravel's `public/index.php`), or `if (file_exists(__DIR__.'/x.php')) { require __DIR__.'/x.php'; }`.
+
+(Default: `false`)
+
 ## enable_inline_var_comments
 
 If true (the default), Phan reads `/** @var T $x */` doc comments
@@ -422,26 +439,9 @@ A tag for a variable that is not defined is ignored in a function, and defines t
 (also `$this`, for templates that are included from a method).
 In the global scope, the annotated variables are local to the file: other files don't see them.
 
-This is not done when `read_type_annotations` is false.
+This is not done when [`read_type_annotations`](#read_type_annotations) is false.
 
 (Default: `true`)
-
-## enable_extended_internal_return_type_plugins
-
-Set this to true to enable the plugins that Phan uses to infer more accurate return types of `implode`, `json_decode`, and many other functions.
-
-Phan is slightly faster when these are disabled.
-
-(Default: `false`)
-
-## enable_include_path_checks
-
-Enable this to enable checks of require/include statements referring to valid paths.
-The settings [`include_paths`](#include_paths) and [`warn_about_relative_include_statement`](#warn_about_relative_include_statement) affect the checks.
-
-Since Phan 6.1.0, an include of a missing file is not reported when it is the first statement of an `if` whose condition is `file_exists()`, `is_file()` or `is_readable()` of the same path, where the path consists only of string literals, `__DIR__`, `__FILE__` and `.`: `if (file_exists($maintenance = __DIR__.'/../storage/framework/maintenance.php')) { require $maintenance; }` (Laravel's `public/index.php`), or `if (file_exists(__DIR__.'/x.php')) { require __DIR__.'/x.php'; }`.
-
-(Default: `false`)
 
 ## enable_internal_return_type_plugins
 
@@ -929,7 +929,7 @@ The values you will want depend on what PHP versions you are checking for compat
 
 The PHP version that will be used for feature/syntax compatibility warnings.
 
-Supported values: `'8.1'`, `'8.2'`, `'8.3'`, `'8.4'`, `'8.5'`, `null`.
+Supported values: `'8.1'`, `'8.2'`, `'8.3'`, `'8.4'`, `'8.5'`, `'8.6'`, `null`.
 If this is set to `null`, Phan will first attempt to infer the value from
 the project's composer.json's `{"require": {"php": "version range"}}` if possible.
 If that could not be determined, then Phan assumes `target_php_version`.
@@ -960,7 +960,7 @@ For best results, the PHP binary used to run Phan should have the same PHP versi
 (Phan relies on Reflection for some types, param counts,
 and checks for undefined classes/methods/functions)
 
-Supported values: `'8.1'`, `'8.2'`, `'8.3'`, `'8.4'`, `'8.5'`, `null`.
+Supported values: `'8.1'`, `'8.2'`, `'8.3'`, `'8.4'`, `'8.5'`, `'8.6'`, `null`.
 If this is set to `null`,
 then Phan assumes the PHP version which is closest to the minor version
 of the php executable used to execute Phan.

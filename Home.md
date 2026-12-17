@@ -16,8 +16,8 @@ composer require --dev phan/phan
 
 | Type safety | Code quality | PHP compatibility |
 |---|---|---|
-| Union types, generics, array shapes | Undefined variables, dead code | PHP 8.1 – 8.5 features |
-| Nullability, type narrowing | Redundant conditions, unreachable code | Property hooks, pipe operator |
+| Union types, generics, array shapes | Undefined variables, dead code | PHP 8.1 – 8.6 features |
+| Nullability, type narrowing | Redundant conditions, unreachable code | Property hooks, pipe operator, partial application |
 | Template constraints, variance | Missing return types, wrong parameter counts | Deprecated attributes |
 
 ---

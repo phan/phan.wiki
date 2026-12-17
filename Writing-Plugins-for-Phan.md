@@ -75,6 +75,7 @@ A plugin file returns an instance of a class extending [\Phan\PluginV3](https://
 * [\Phan\PluginV3\BeforeAnalyzeCapability](https://github.com/phan/phan/blob/v6/src/Phan/PluginV3/BeforeAnalyzeCapability.php)
   provides `beforeAnalyze(CodeBase)`, called before Phan begins analyzing methods — before forking worker processes. Use this to set up global state your plugin needs before analysis begins.
   When unsure whether to use `BeforeAnalyzeCapability` or `BeforeAnalyzePhaseCapability`, prefer `BeforeAnalyzePhaseCapability`.
+  Since 6.1.0, `beforeAnalyze()` can register class aliases that the plugin derives from the project (such as the facade aliases of a Laravel application) with `CodeBase::addClassAliasFromPlugin(FullyQualifiedClassName $original, FullyQualifiedClassName $alias, Context $context, int $lineno)`, as if `class_alias($original, $alias)` was called in the global scope. The alias is created whether or not `enable_class_alias_support` is set, if `$original` exists and `$alias` is not a declared class; otherwise it is skipped without an issue.
 * [\Phan\PluginV3\BeforeAnalyzePhaseCapability](https://github.com/phan/phan/blob/v6/src/Phan/PluginV3/BeforeAnalyzePhaseCapability.php)
   provides `beforeAnalyzePhase(CodeBase)`, called after Phan has analyzed all method/function signatures but before forking workers for file analysis. This is the preferred hook for pre-analysis setup in most plugins.
 * [\Phan\PluginV3\BeforeAnalyzeFileCapability](https://github.com/phan/phan/blob/v6/src/Phan/PluginV3/BeforeAnalyzeFileCapability.php)
@@ -139,6 +140,8 @@ $this->emitIssue(
 
 A shorthand was added to emit issues from visitors such as PluginAwareAnalysisVisitor or PluginAwarePreAnalysisVisitor, via `$this->emit(issue type, format string, [args...], [...])` (Implicitly uses global codebase and current context),
 or `$this->emitPluginIssue(CodeBase, Context, issue type, format string, [args...], [...])`. See [`InvalidVariableIssetVisitor`](https://github.com/phan/phan/blob/v6/.phan/plugins/InvalidVariableIssetPlugin.php) for an example of this.
+
+Since 6.1.0, `emitIssue()` and `emitPluginIssue()` return the `IssueInstance` they emitted instead of `void`. A plugin that overrides one of them with the return type `void` must change it.
 
 # Reference Material
 

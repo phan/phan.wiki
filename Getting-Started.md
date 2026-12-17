@@ -131,7 +131,7 @@ You'll want to create a configuration file within your codebase at `.phan/config
  */
 return [
     // Target PHP version(s) for analysis.
-    // Supported values: '8.1', '8.2', '8.3', '8.4', '8.5', null
+    // Supported values: '8.1', '8.2', '8.3', '8.4', '8.5', '8.6', null
     //
     // If null, Phan uses the PHP version that is running Phan itself.
     // Minimum version is PHP 8.1 for target analysis.

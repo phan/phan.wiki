@@ -2,6 +2,8 @@
 
 Phan v6 is a major release with significant improvements to type analysis, support for the latest PHP language features, and performance optimizations. However, it includes several breaking changes that you should be aware of when upgrading.
 
+Upgrading from 6.0.x to 6.1? See [Upgrading from 6.0 to 6.1](#upgrading-from-60-to-61).
+
 ## Quick Summary of Breaking Changes
 
 - **PHP 8.1+ required** - Minimum version to run Phan (not necessarily your target version)
@@ -278,4 +280,44 @@ For more information:
 
 ### Changelog
 
-For a complete list of changes in Phan v6, see the [NEWS.md](https://github.com/phan/phan/blob/master/NEWS.md) file in the repository.
+For a complete list of changes in Phan v6, see the [NEWS.md](https://github.com/phan/phan/blob/v6/NEWS.md) file in the repository.
+
+## Upgrading from 6.0 to 6.1
+
+Phan 6.1 changes what some settings and annotations mean, so a project that was clean with 6.0 can get new issues or lose old ones. The full list is in the 6.1.0 section of [NEWS.md](https://github.com/phan/phan/blob/v6/NEWS.md).
+
+### `@internal` means internal to the package
+
+The new setting [`internal_access_scope`](Phan-Config-Settings#internal_access_scope) defaults to `'package'`:
+
+- A use of a project's own `@internal` element from another namespace of the project is no longer reported (`PhanAccessMethodInternal` and related issues), so suppressions of those issues may become unused.
+- A use of a dependency's `@internal` element is still reported, now also for members a class inherits from the dependency, such as `$this->addToAssertionCount()` in a PHPUnit test.
+- To leave the `@internal` tags of a dependency unenforced, list its directory in [`internal_access_ignored_directory_list`](Phan-Config-Settings#internal_access_ignored_directory_list), e.g. `['vendor/phpunit/phpunit/']`.
+- To keep the 6.0 meaning, set `'internal_access_scope' => 'namespace'`.
+
+See [the `@internal` section](Annotating-Your-Source-Code-V6#internal) for how Phan decides which package a file belongs to.
+
+### Internal functions and extensions
+
+- [`included_extension_subset`](Phan-Config-Settings#included_extension_subset) now also applies to Phan's bundled stubs (`internal/stubs`), so uses of an unlisted extension that is not loaded are reported.
+- When `ignore_undeclared_functions_with_known_signatures` is `false` (which `included_extension_subset` implies), a direct call of an internal function that is not available is reported as `PhanUndeclaredFunction` again. Calls guarded by `function_exists()` are not reported.
+
+### Doc comments
+
+- An inline `/** @var T $x */` comment on a statement now sets the type of `$x`. Set [`enable_inline_var_comments`](Phan-Config-Settings#enable_inline_var_comments) to `false` to ignore these comments.
+- `@phpstan-param`, `@phpstan-return` and `@phpstan-var` (and the `@psalm-` forms) replace the type of the plain annotation instead of being ignored or combined with it.
+
+### Config files
+
+- Phan warns on stderr about unknown settings in the config file. Remove or fix them, or set [`skip_unknown_config_settings_warning`](Phan-Config-Settings#skip_unknown_config_settings_warning) to `true`.
+- [`lazy_inherited_methods`](Phan-Config-Settings#lazy_inherited_methods) is on by default. Set it to `false` if you need the inherited copies of methods to be created up front.
+
+### Plugins
+
+- `emitIssue()` and `emitPluginIssue()` return the `IssueInstance` they emitted instead of `void`. A plugin that overrides one of them with the return type `void` must change it.
+- A plugin that implements `AnalyzeMethodCapability` should also implement `AnalyzeMethodSkipsInheritedCopiesCapability` if its `analyzeMethod()` does not need to see every inherited copy; otherwise `lazy_inherited_methods` turns itself off.
+- The Code Climate engine (`plugins/codeclimate/`) was removed. The `codeclimate` output format still works.
+
+### Baselines
+
+Many false positives were fixed, and some issues are now reported under another issue type (for example `PhanTypeMismatchArgumentNullable` instead of `PhanPartialTypeMismatchArgument` for a value that may be null). If you use a baseline, regenerate it with `--save-baseline` after upgrading and review the difference.
