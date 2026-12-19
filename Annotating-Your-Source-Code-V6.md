@@ -1472,6 +1472,11 @@ function process($input) {
 [▶](https://phan.github.io/demo/?c=DwfgDgFmBQD0BU9oAJ7IAJgIYCcsFtl8BLADwFMATZAEgDcsAbAV3JTUwiwDsBaLAM4DyOAC7IBonMW4BzWgxZtUsaADNm3AMajiAe27JBwsQGUpM2QAp6TVgEpkAbxTI3xNcisBCYgID6ktJyNooOji5uUVGiEDh6AO7I3ORJACoAnmDkAKI48ThWAEQ5pNk6VBIWckX2ANyubgC+0C3qmjr6hmDxWuRCNjJgzKIRjUZCIqLmwdY0QyP147CwyAAKXIbcicgA1tsJArQL4n5GVbPj5FoQeheM5NyD3MOjDU1AA&php=84&phan=v6-dev&ast=1.1.3 "Try this example in Phan-in-Browser")
 
 Since Phan 6.1.0, `@phpstan-assert` and `@psalm-assert` with a type (`T`, `!T`, and `=T`, which is the same as `T` here) are read like `@phan-assert`, for an assertion about a parameter.
+They narrow the type that the value already has, where `@phan-assert` replaces it: an `array{id:int}` asserted to be an `array` stays an `array{id:int}`.
+Since Phan 6.1.1, a `list<mixed>` asserted to be an `iterable<Foo>` becomes a `list<Foo>` (an `iterable<Foo>` in 6.1.0),
+and a `list<Foo>` asserted to be a `non-empty-list` becomes a `non-empty-list<Foo>` (a `non-empty-list<mixed>` in 6.1.0).
+A value with a declared class type that is asserted to be an `iterable<Foo>` has both types: a `\Countable` becomes a `\Countable&\Traversable<Foo>` (an `iterable<Foo>` in 6.1.0).
+The `-assert-if-true` and `-assert-if-false` tags below narrow the type in the same way.
 
 ### @phan-assert-true-condition and @phan-assert-false-condition
 
