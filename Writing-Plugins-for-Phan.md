@@ -143,6 +143,22 @@ or `$this->emitPluginIssue(CodeBase, Context, issue type, format string, [args..
 
 Since 6.1.0, `emitIssue()` and `emitPluginIssue()` return the `IssueInstance` they emitted instead of `void`. A plugin that overrides one of them with the return type `void` must change it.
 
+Since 6.1.2, a placeholder of the template can be marked with `:nodedup`, e.g. `{TYPE:nodedup}`. Phan ignores the marked parts when it checks whether two issues of the same type on the same line of a file are duplicates, and reports only the one with the shortest message. Use it for a part that can differ between two analyses of the same code, such as an inferred type:
+
+```php
+$this->emitPluginIssue(
+    $this->code_base,
+    $this->context,
+    'PhanPluginMyPluginType',
+    'Saw {CODE} of type {TYPE:nodedup} but expected {TYPE}',
+    [$code, $inferred_type, $expected_type]
+);
+```
+
+Two such issues on one line with the same `{CODE}` and the same expected type are reported once, whatever the inferred types are. Issues that differ in a part without the marker are all reported. The marker works on `{NAME}` placeholders, not on directives such as `%s`. Phan uses it for the inferred type in its argument, return and property type mismatch issues ([#5750](https://github.com/phan/phan/issues/5750)).
+
+Versions before 6.1.2 do not know the marker and warn about an unexpected argument count, so a plugin that uses it needs Phan 6.1.2 or newer.
+
 # Reference Material
 
 When writing plugins, you'll likely need to understand a few concepts.
